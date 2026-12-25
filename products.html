@@ -89,10 +89,7 @@
       <div class="results">
         <div class="results-bar">
           <p id="results-count" class="results-count">Showing all products</p>
-          <button class="btn btn-outline btn-sm" id="mobile-filter-toggle">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-            Filters
-          </button>
+          <div class="mobile-filter-options" id="mobile-filter-options" aria-label="Product filters"></div>
         </div>
 
         <div class="active-chips" id="active-chips"></div>
@@ -217,6 +214,10 @@
       <div class="field">
         <label for="est-phone-p">Phone</label>
         <input id="est-phone-p" type="tel" name="phone" required>
+      </div>
+      <div class="field">
+        <label for="est-location-p">Location</label>
+        <input id="est-location-p" type="text" name="location" placeholder="City or project address">
       </div>
       <div class="field">
         <label for="est-type-p">Project Type</label>
