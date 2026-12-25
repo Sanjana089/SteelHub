@@ -52,10 +52,24 @@ function getProductStyles(product){
   return rawStyles.map(v => String(v).toLowerCase()).filter(Boolean);
 }
 
+function getProductTypes(product){
+  return [...new Set([product?.type, ...(Array.isArray(product?.types) ? product.types : [])].filter(Boolean))];
+}
+
 function formatStyleLabel(style){
   const normalized = String(style || '').trim();
   if(!normalized) return '';
   return normalized[0].toUpperCase() + normalized.slice(1);
+}
+
+function getAvailableTypeFilters(){
+  if(state.styles.length === 0) return TYPES_BY_STYLE.all;
+
+  const availableIds = new Set(
+    state.styles.flatMap(style => (TYPES_BY_STYLE[style] || []).map(type => type.id))
+  );
+  state.types.forEach(typeId => availableIds.add(typeId));
+  return TYPES_BY_STYLE.all.filter(type => availableIds.has(type.id));
 }
 
 // ---------- PRODUCT TYPE MAPPINGS BY STYLE ----------
@@ -118,6 +132,7 @@ function syncControlsFromState(){
     btn.classList.toggle('is-active', state.styles.includes(btn.dataset.value));
   });
   updateTypeFilterUI();
+  renderMobileFilterOptions();
   document.querySelectorAll('#type-filter-list input[type="checkbox"]').forEach(input => {
     input.checked = state.types.includes(input.value);
   });
@@ -127,24 +142,7 @@ function updateTypeFilterUI(){
   const typeList = document.getElementById('type-filter-list');
   if(!typeList) return;
 
-  // Determine which types to show
-  let availableTypes = [];
-  if(state.styles.length === 0){
-    // Show all types when no style is selected
-    availableTypes = TYPES_BY_STYLE.all;
-  } else if(state.styles.length === 1){
-    // Show types for the selected style
-    const style = state.styles[0];
-    availableTypes = TYPES_BY_STYLE[style] || [];
-  } else {
-    // Show union of types when multiple styles are selected so the full set remains available
-    const typeSets = state.styles.map(s => new Set((TYPES_BY_STYLE[s] || []).map(t => t.id)));
-    if(typeSets.length > 0){
-      const union = new Set();
-      typeSets.forEach(set => set.forEach(id => union.add(id)));
-      availableTypes = TYPES_BY_STYLE.all.filter(t => union.has(t.id));
-    }
-  }
+  const availableTypes = getAvailableTypeFilters();
 
   // Clear and rebuild the type filter list
   typeList.innerHTML = '';
@@ -165,6 +163,31 @@ function updateTypeFilterUI(){
   });
 }
 
+function renderMobileFilterOptions(){
+  const options = document.getElementById('mobile-filter-options');
+  if(!options) return;
+
+  const styleButtons = [
+    { id: 'classic', label: 'Classic', group: 'style' },
+    { id: 'modern', label: 'Modern', group: 'style' },
+  ];
+  const typeButtons = getAvailableTypeFilters().map(type => ({
+    id: type.id,
+    label: type.label,
+    group: 'type',
+  }));
+  if(state.search || state.styles.length || state.types.length){
+    typeButtons.push({ id: 'clear', label: 'Clear filters', group: 'clear' });
+  }
+
+  options.innerHTML = [...styleButtons, ...typeButtons].map(option => {
+    const active = option.group === 'style'
+      ? state.styles.includes(option.id)
+      : state.types.includes(option.id);
+    return `<button type="button" class="mobile-filter-pill${active ? ' is-active' : ''}" data-filter-group="${option.group}" data-value="${option.id}" aria-pressed="${active}">${option.label}</button>`;
+  }).join('');
+}
+
 // ---------- FILTERING (facets first, then smart search ranking) ----------
 function getFilteredProducts(){
   // Map new type IDs to product types for filtering
@@ -173,7 +196,7 @@ function getFilteredProducts(){
   let candidates = PRODUCTS.filter(p => {
     const productStyles = getProductStyles(p);
     if(state.styles.length && !state.styles.some(style => productStyles.includes(style))) return false;
-    if(productTypesToFilter.length && !productTypesToFilter.includes(p.type)) return false;
+    if(productTypesToFilter.length && !productTypesToFilter.some(type => getProductTypes(p).includes(type))) return false;
     return true;
   });
 
@@ -275,6 +298,7 @@ function renderProducts(){
     const dotsInner = imgs.map((_, i) => `<button class="carousel-dot" data-index="${i}" aria-label="Show image ${i+1}"></button>`).join('');
 
     const productStyles = getProductStyles(p);
+    const productTypeLabels = getProductTypes(p).map(type => TYPE_LABELS[type] || type);
     const badgesHtml = productStyles.length
       ? `<div class="product-badges">${productStyles.map(style => `<span class="product-badge">${formatStyleLabel(style)}</span>`).join('')}</div>`
       : '';
@@ -286,7 +310,7 @@ function renderProducts(){
         ${badgesHtml}
       </div>
       <div class="product-body">
-        <span class="product-type">${TYPE_LABELS[p.type]}</span>
+        <span class="product-type">${productTypeLabels.join(' / ')}</span>
         <h3 class="product-name">${p.name}</h3>
         <div class="product-colors">${p.colors.map(c=>`<span style="background:${getColorHex(c)}"></span>`).join('')}</div>
 
@@ -358,10 +382,30 @@ function applyAndRender(){
     btn.addEventListener('click', () => {
       const v = btn.dataset.value;
       state.styles = state.styles.includes(v) ? state.styles.filter(x=>x!==v) : [...state.styles, v];
-      // Clear types when style changes since available types depend on style
-      state.types = [];
       applyAndRender();
     });
+  });
+
+  const mobileFilterOptions = document.getElementById('mobile-filter-options');
+  mobileFilterOptions.addEventListener('click', event => {
+    const button = event.target.closest('.mobile-filter-pill');
+    if(!button) return;
+
+    const { filterGroup, value } = button.dataset;
+    if(filterGroup === 'style'){
+      state.styles = state.styles.includes(value)
+        ? state.styles.filter(style => style !== value)
+        : [...state.styles, value];
+    } else if(filterGroup === 'type'){
+      state.types = state.types.includes(value)
+        ? state.types.filter(type => type !== value)
+        : [...state.types, value];
+    } else if(filterGroup === 'clear'){
+      state.search = '';
+      state.styles = [];
+      state.types = [];
+    }
+    applyAndRender();
   });
 
   // Type checkboxes are now dynamically created, so listeners are attached in updateTypeFilterUI()
@@ -396,15 +440,4 @@ function applyAndRender(){
     applyAndRender();
   });
 
-  // mobile filter drawer
-  const filters = document.getElementById('filters');
-  const toggle = document.getElementById('mobile-filter-toggle');
-  if(toggle){
-    toggle.addEventListener('click', () => filters.classList.add('is-open'));
-    document.addEventListener('click', (e) => {
-      if(filters.classList.contains('is-open') && !filters.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)){
-        filters.classList.remove('is-open');
-      }
-    });
-  }
 })();

@@ -151,7 +151,7 @@ function getProductStyles(product){
 function productSearchText(product){
   const styles = getProductStyles(product);
   return normalize([
-    product.name, product.type, ...styles,
+    product.name, product.type, ...(product.types || []), ...styles,
     ...(product.colors || []), ...(product.tags || [])
   ].join(' '));
 }
@@ -171,7 +171,7 @@ function scoreProduct(product, expanded, rawCleaned){
   expanded.canonical.forEach(term => {
     if(text.includes(term)) score += 4;
     const productStyles = getProductStyles(product);
-    if(product.type === CANONICAL_TO_TYPE[term] || productStyles.includes(term)) score += 3;
+    if([product.type, ...(product.types || [])].includes(CANONICAL_TO_TYPE[term]) || productStyles.includes(term)) score += 3;
     if((product.colors || []).includes(term)) score += 3;
   });
 
@@ -219,7 +219,7 @@ function getSuggestions(rawQuery, productList, limit){
     if(CANONICAL_TO_TYPE[term]) matchedTypes.add(CANONICAL_TO_TYPE[term]);
   });
   matchedTypes.forEach(typeKey => {
-    const count = productList.filter(p => p.type === typeKey).length;
+    const count = productList.filter(p => [p.type, ...(p.types || [])].includes(typeKey)).length;
     if(count > 0){
       suggestions.push({
         kind: 'category',
