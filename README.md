@@ -1,4 +1,4 @@
-# TFabCo — Multi-Page Website
+# TFabCo — Aam ton agge
 
 Plain HTML/CSS/JS — real pages (`index.html`, `products.html`), no build step, no framework, no npm install required. Deploys to Netlify instantly.
 
@@ -10,7 +10,7 @@ tfabco-site/
 ├── products.html               Full catalog page (filters + smart search)
 ├── public/
 │   └── images/
-│       └── logo.svg            <- YOUR LOGO GOES HERE (placeholder provided)
+│       └── logo.svg            
 ├── css/
 │   ├── base.css                 Design tokens + shared components (buttons, cards,
 │   │                            header, footer, modal, search dropdown)
@@ -20,7 +20,7 @@ tfabco-site/
 │   ├── main.js                  Shared: sticky header, mobile menu, ripple effect,
 │   │                            modal system, Call button device detection,
 │   │                            Netlify form AJAX submit
-│   ├── products-data.js         Placeholder product catalog + Cloudinary URL builder
+│   ├── products-data.js         Product catalog + Cloudinary URL builder
 │   ├── search-engine.js         Smart search: Punjabi/English alias dictionary,
 │   │                            fuzzy typo matching, suggestion builder, dropdown UI
 │   ├── home.js                  Home page: projects teaser, wires the search dropdown
@@ -30,17 +30,10 @@ tfabco-site/
 
 Everything is loaded via plain `<script src="...">` tags in this order (already set up in both HTML files): `main.js` → `products-data.js` → `search-engine.js` → `home.js` / `products.js`. Keep that order if you add more scripts — later files depend on globals (`PRODUCTS`, `TYPE_LABELS`, `searchProducts`, etc.) defined in earlier ones.
 
-## Deploy to Netlify (free)
-
-**Drag and drop (fastest):** go to https://app.netlify.com/drop and drag the whole folder in.
-
-**Git-connected (recommended):** push to GitHub/GitLab → Netlify → "Add new site" → "Import an existing project" → build command blank, publish directory `/`.
-
----
 
 ## Smart search (Punjabi + English + typo-tolerant)
 
-Your customers can type almost anything and still land on the right products — in the live dropdown *and* in the actual filtered results:
+The customers can type almost anything and still land on the right products — in the live dropdown *and* in the actual filtered results:
 
 - **English, misspelled**: "raling", "gaet", "moddern" → still matches Railings / Gates / Modern
 - **Romanized Punjabi**: "phatak", "sirhi", "jangla", "chajja", "tappar" → matches Gate / Staircase / Railing / Facade / Shed
@@ -67,32 +60,6 @@ Product and hero images are served from Cloudinary rather than bundled with the 
 - **Helper function**: `cloudinaryUrl(publicId, { width })` builds the actual delivery URL with `f_auto,q_auto` (automatic format + quality) so images stay optimized without any manual resizing. Used in `js/products.js` when rendering each product card.
 - **Fallback**: if a Cloudinary image 404s (e.g. a public ID hasn't been set yet), the product card automatically falls back to a generated line-pattern graphic so the layout never breaks.
 - **Hero images** on the home page are hardcoded `<img>` tags built the same way — search `index.html` for `res.cloudinary.com` and swap the public ID after `/upload/f_auto,q_auto,w_900,c_fill/`.
-
-## Logo
-
-A placeholder logo (`public/images/logo.svg`) sits in the **top right of the header** on every page. Replace that file with your real logo — keep the filename `logo.svg`, or update the `<img src="public/images/logo.svg">` line in the header of both `index.html` and `products.html` if you rename it.
-
-## Hero section fix
-
-The earlier version put a solid white box behind the headline text, which looked out of place over a photo. It's now a full-width dark gradient overlay (`.hero-overlay` in `css/home.css`) sitting between the photos and the text, with white text and a soft shadow — the headline reads clearly against any photo without a jarring white block.
-
-## What changed from the previous version
-
-- **Facades replaces Interiors** — "Interiors" is removed everywhere (nav, filters, search, product data); "Elevation Cladding" is renamed to **Facades** throughout (type value `facades`).
-- **Color filter removed** — the sidebar Color swatches and the `?color=` URL parameter are gone. Products still store a `colors` array (used lightly by search, e.g. "black gate"), but there's no dedicated color filter UI anymore.
-- **Cloudinary wired in** — see above.
-- **Logo added** — top right of the sticky header.
-- **Hero fixed** — no more white text box.
-- **Smart search** — full rewrite of search from plain substring matching to fuzzy + Punjabi-aware matching with a live dropdown.
-
-## What to replace before publishing
-
-- **Business details**: `js/main.js` → the `BUSINESS` object at the top (phone, WhatsApp, email, address, hours) — auto-populates everywhere.
-- **Logo**: `public/images/logo.svg`.
-- **Cloudinary cloud name + product images**: `js/products-data.js`.
-- **Hero photos**: two `<img>` tags in `index.html`'s hero section.
-- **Product catalog**: the `PRODUCTS` array in `js/products-data.js` — add/remove/edit freely; filters and search rebuild automatically.
-- **Search vocabulary**: `js/search-engine.js` → `ALIASES`, if you want more regional terms recognized.
 
 ## Reusable components
 
