@@ -1,4 +1,4 @@
-/* Simple product lightbox with share/download/copy actions */
+/* Simple product lightbox with share/download/estimate actions */
 (function(){
   // create modal DOM
   const tpl = document.createElement('div');
@@ -13,7 +13,7 @@
           <div class="lb-actions">
             <button class="lb-share">Share</button>
             <a class="lb-download" download>Download</a>
-            <button class="lb-copy">Copy URL</button>
+            <button class="lb-estimate">Get Estimate</button>
           </div>
         </div>
       </div>
@@ -31,7 +31,7 @@
   const nextBtn = overlay ? overlay.querySelector('.lb-next') : null;
   const shareBtn = overlay ? overlay.querySelector('.lb-share') : null;
   const downloadLink = overlay ? overlay.querySelector('.lb-download') : null;
-  const copyBtn = overlay ? overlay.querySelector('.lb-copy') : null;
+  const estimateBtn = overlay ? overlay.querySelector('.lb-estimate') : null;
 
   let currentProduct = null;
   let currentIndex = 0;
@@ -147,6 +147,22 @@
     }
   }
 
+  function requestEstimate(){
+    const currentImage = mediaWrap?.querySelector(`img[data-index="${currentIndex}"]`);
+    const estimateForm = document.querySelector('#estimate-modal form[data-ajax-form]');
+    if(!estimateForm || !currentProduct) return;
+
+    const productNameField = estimateForm.querySelector('[name="product_name"]');
+    const productImageField = estimateForm.querySelector('[name="product_image_url"]');
+    if(productNameField) productNameField.value = currentProduct.name || '';
+    if(productImageField) productImageField.value = currentImage?.src || '';
+
+    close();
+    setTimeout(() => {
+      if(typeof openModal === 'function') openModal('estimate-modal');
+    }, 230);
+  }
+
   function open(product, start=0){
     try{
       currentProduct = product; currentIndex = start || 0;
@@ -234,10 +250,8 @@
           else if(cur){ try{ await navigator.clipboard.writeText(cur.src); showToast('Image URL copied to clipboard'); }catch(e){ showToast('Copy failed'); } }
           return;
         }
-        if(btn.classList.contains('lb-copy')){
-          const cur = mediaWrap ? mediaWrap.querySelector(`img[data-index="${currentIndex}"]`) : null;
-          if(!cur) return; try{ await navigator.clipboard.writeText(cur.src);
-            showToast('Image URL copied to clipboard'); }catch(e){ showToast('Copy failed'); }
+        if(btn.classList.contains('lb-estimate')){
+          requestEstimate();
           return;
         }
       }catch(err){
