@@ -199,10 +199,9 @@ const PRODUCTS = [
   { id: 220, name: 'Modern Railing 47', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734721/SteelHub/Modern/Railings/10_kfdkye.png' },
   { id: 221, name: 'Modern Railing 48', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734691/SteelHub/Modern/Railings/6_vjbebe.png' },
   { id: 222, name: 'Modern Railing 49', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734691/SteelHub/Modern/Railings/7_oesmmv.png' },
-  { id: 223, name: 'Modern Railing 50', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734666/SteelHub/Modern/Railings/5_koko8m.jpg' },
+  { id: 223, name: 'Modern Railing 50', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', images: ['v1789734666/SteelHub/Modern/Railings/5_koko8m.jpg', 'v1789734652/SteelHub/Modern/Railings/3_mmmxlx.jpg'] },
   { id: 224, name: 'Modern Railing 51', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734597/SteelHub/Modern/Railings/1_kfbjvc.jpg' },
   { id: 225, name: 'Modern Railing 52', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734665/SteelHub/Modern/Railings/4_nktw1h.jpg' },
-  { id: 226, name: 'Modern Railing 53', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734652/SteelHub/Modern/Railings/3_mmmxlx.jpg' },
   { id: 227, name: 'Modern Railing 54', type: 'railings', style: 'modern', colors: ['black'], tags: ['railing','modern'], pattern: 'rail-modern', image: 'v1789734597/SteelHub/Modern/Railings/11_dnku2t.png' },
 
   // Classic Railings

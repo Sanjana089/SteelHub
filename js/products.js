@@ -75,38 +75,38 @@ function getAvailableTypeFilters(){
 // ---------- PRODUCT TYPE MAPPINGS BY STYLE ----------
 const TYPES_BY_STYLE = {
   modern: [
-    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'gates', label: 'Gates' },
     { id: 'railing', label: 'Railing' },
     { id: 'staircase', label: 'Fabricated Staircase' },
     { id: 'balcony', label: 'Balcony Railing' },
+    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'facade', label: 'Facade' },
     { id: 'rafters', label: 'Rafters' },
     { id: 'acp-ms-channels', label: 'ACP/MS Channels' },
     { id: 'terracota', label: 'Terracota' },
   ],
   classic: [
-    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'gates', label: 'Gates' },
     { id: 'railing', label: 'Railing' },
+    { id: 'cast-iron-degi', label: 'Cast Iron (Degi)' },
     { id: 'staircase', label: 'Fabricated Staircase' },
     { id: 'balcony', label: 'Balcony Railing' },
+    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'terracota', label: 'Terracota' },
     { id: 'shingles', label: 'Shingles' },
-    { id: 'cast-iron-degi', label: 'Cast Iron (Degi) Products' },
   ],
   all: [
-    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'gates', label: 'Gates' },
     { id: 'railing', label: 'Railing' },
+    { id: 'cast-iron-degi', label: 'Cast Iron (Degi)' },
     { id: 'staircase', label: 'Fabricated Staircase' },
     { id: 'balcony', label: 'Balcony Railing' },
+    { id: 'sheds', label: 'Sheds & Canopies' },
     { id: 'facade', label: 'Facade' },
     { id: 'rafters', label: 'Rafters' },
     { id: 'acp-ms-channels', label: 'ACP/MS Channels' },
     { id: 'terracota', label: 'Terracota' },
     { id: 'shingles', label: 'Shingles' },
-    { id: 'cast-iron-degi', label: 'Cast Iron (Degi) Products' },
   ],
 };
 
